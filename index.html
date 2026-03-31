@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOBE Madagascar</title>
+  <style>
+    :root {
+      --primary: #0e5f80;
+      --secondary: #70b7d1;
+      --accent: #f4b400;
+      --bg: #f4f9fb;
+      --text: #1d2b3a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background-image:
+        linear-gradient(135deg, rgba(14,95,128,0.85), rgba(112,183,209,0.85)),
+        url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-blend-mode: overlay;
+      color: white;
+      padding: 5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4rem); }
+    header p { margin: 1rem auto; max-width: 720px; font-size: 1.1rem; }
+    .main-nav {
+      display: inline-flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 1.2rem;
+    }
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      max-width: 280px;
+    }
+    .site-logo img {
+      width: auto;
+      height: 100px;
+      display: block;
+    }
+    .main-nav a {
+      color: white;
+      text-decoration: none;
+      padding: 0.65rem 1rem;
+      border: 1px solid rgba(255,255,255,0.55);
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .main-nav a:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-1px);
+    }
+    .hero-cards {
+      display: grid;
+      gap: 1rem;
+      margin: 2rem auto 0;
+      width: min(960px, 100%);
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    .hero-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      transition: transform 0.2s ease;
+    }
+    .hero-card:hover {
+      transform: translateY(-4px);
+    }
+    .hero-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-card p {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      color: white;
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .section-label {
+      display: inline-flex;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(244, 180, 0, 0.18);
+      color: #9a6100;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      margin: 0;
+      font-size: clamp(2rem, 2.5vw, 2.6rem);
+      line-height: 1.05;
+    }
+    .section-intro {
+      max-width: 720px;
+      margin-top: 1rem;
+      color: #3b4f65;
+    }
+    .feature-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      margin-top: 1.75rem;
+    }
+    .feature-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), white 100%);
+      border: 1px solid rgba(13, 54, 88, 0.08);
+      border-radius: 24px;
+      box-shadow: 0 24px 40px rgba(15, 60, 90, 0.08);
+      padding: 1.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 50px rgba(15, 60, 90, 0.12);
+    }
+    .feature-card h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+    .feature-card p {
+      color: #4a6177;
+    }
+    .feature-card ul {
+      padding-left: 1.2rem;
+      margin: 0.85rem 0 0;
+    }
+    .photo-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 1.25rem;
+    }
+    .photo-card {
+      overflow: hidden;
+      border-radius: 18px;
+      background: #eef7fb;
+      box-shadow: 0 12px 24px rgba(15, 60, 90, 0.08);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-card figcaption {
+      padding: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .contact-form { display: grid; gap: 1rem; }
+    .form-field {
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      border: 1px solid #cdd7e5;
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      font: inherit;
+      background: #fbfdff;
+    }
+    .form-field textarea { resize: vertical; }
+    .button[type="submit"] { border: none; cursor: pointer; }
+    .button[type="submit"]:hover { opacity: 0.95; }
+    .container { width: min(1120px, 100%); margin: 0 auto; padding: 2rem 1.5rem; }
+    .grid { display: grid; gap: 1.5rem; }
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 60, 90, 0.08);
+      padding: 1.75rem;
+    }
+    .card h2 { margin-top: 0; }
+    .card ul { padding-left: 1.2rem; }
+    .card li { margin-bottom: 0.65rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+      background: var(--accent);
+      color: #1d2b3a;
+      font-weight: 700;
+      margin-top: 1rem;
+    }
+    .highlight { color: var(--primary); font-weight: 700; }
+    .features { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    footer {
+      padding: 1.5rem 1.5rem 2rem;
+      text-align: center;
+      color: #4a6177;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 720px) {
+      header { padding: 3rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="site-logo">
+        <img src="Globe_logo.svg" alt="Logo GLOBE Madagascar">
+      </div>
+      <p><strong>Programme GLOBE Madagascar</strong></p>
+      <nav class="main-nav">
+        <a href="#apropos">À propos</a>
+        <a href="#formation">Formation</a>
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#archives">Archives</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <h1>Science citoyenne et plateforme d’apprentissage</h1>
+      <p>Une plateforme dédiée aux jeunes élèves, avec des outils de formation, des jeux éducatifs et des archives organisées par année pour un apprentissage interactif et structuré.</p>
+      <a class="button" href="https://www.globe.gov/web/madagascar" target="_blank" rel="noopener noreferrer">Visiter GLOBE Madagascar</a>
+      <div class="hero-cards">
+        <article class="hero-card">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80" alt="Élèves en observation de terrain">
+          <p>Observation de terrain</p>
+        </article>
+        <article class="hero-card">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" alt="Jeunes utilisant un outil éducatif numérique">
+          <p>Outils éducatifs</p>
+        </article>
+        <article class="hero-card">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=80" alt="Groupe scolaire en formation">
+          <p>Formation interactive</p>
+        </article>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid features">
+      <article class="card">
+        <h2>Qu’est-ce que GLOBE ?</h2>
+        <p>GLOBE signifie "Global Learning and Observations to Benefit the Environment". C’est un programme international où les élèves et enseignants collectent des données scientifiques sur le climat, l’eau, l’air et la végétation.</p>
+      </article>
+      <article class="card">
+        <h2>Pourquoi Madagascar ?</h2>
+        <p>Madagascar a une biodiversité exceptionnelle et des écosystèmes uniques. Le programme permet de documenter le changement climatique et de renforcer la sensibilisation écologique locale.</p>
+      </article>
+      <article class="card">
+        <h2>Nos objectifs</h2>
+        <ul>
+          <li>Informer les jeunes et les communautés</li>
+          <li>Encourager la participation citoyenne</li>
+          <li>Partager des données locales fiables</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="formation" class="card" style="margin-top: 2rem;">
+      <h2>Plateforme d’apprentissage</h2>
+      <div style="display: grid; gap: 1.5rem; grid-template-columns: minmax(240px, 1fr) 1.4fr; align-items: center;">
+        <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=80" alt="Jeunes apprenant avec une tablette" style="width:100%; border-radius: 18px; min-height: 220px; object-fit: cover;">
+        <div>
+          <p>Nous proposons des outils didactiques et des jeux éducatifs pour faciliter un apprentissage plus rapide et ludique.</p>
+          <ul>
+            <li>Modules interactifs sur le climat, l’eau et la biodiversité</li>
+            <li>Jeux de quiz et défis de terrain</li>
+            <li>Tutoriels vidéo et fiches pédagogiques</li>
+          </ul>
+          <p>Les élèves peuvent progresser à leur rythme tout en découvrant la science en s’amusant.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fonctionnalites" class="card" style="margin-top: 2rem;">
+      <span class="section-label">Fonctionnalités</span>
+      <h2 class="section-title">Ce que la plateforme offre</h2>
+      <p class="section-intro">Une vitrine interactive pour les écoles, avec des outils accessibles, une navigation claire et un apprentissage gamifié.</p>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <h3>Parcours interactifs</h3>
+          <p>Des modules structurés pour apprendre étape par étape, avec des exercices et une progression facile à suivre.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Jeux éducatifs</h3>
+          <p>Quiz, défis et mini-jeux pour rendre l’étude de l’environnement plus motivante.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Archives annuelles</h3>
+          <p>Un historique clair des formations et actions, organisé par année pour retrouver rapidement les contenus.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Ressources téléchargeables</h3>
+          <p>Fiches, supports, guides et documents prêts à être utilisés en classe.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 2rem;">
+      <h2>Comment participer</h2>
+      <p>Pour rejoindre GLOBE Madagascar :</p>
+      <ul>
+        <li>Se renseigner sur les protocoles GLOBE</li>
+        <li>Former une équipe d'observation</li>
+        <li>Collecter des données en utilisant des protocoles scientifiques</li>
+        <li>Soumettre les résultats sur la plate-forme GLOBE</li>
+      </ul>
+      <p>Les écoles, associations et jeunes peuvent ainsi contribuer à des projets réels et créer des rapports sur l’environnement.</p>
+    </section>
+
+    <section class="grid features" style="margin-top: 2rem;">
+      <article class="card">
+        <h2>Projets possibles</h2>
+        <ul>
+          <li>Suivi de la qualité de l'eau</li>
+          <li>Observation des nuages et du climat</li>
+          <li>Inventaire des plantes locales</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Public visé</h2>
+        <p>Ce site s’adresse aux écoles primaires, collèges, lycées, clubs de sciences et groupes communautaires de Madagascar.</p>
+      </article>
+      <article class="card">
+        <h2>Ressources</h2>
+        <ul>
+          <li>Guides pédagogiques GLOBE</li>
+          <li>Protocoles d’observation</li>
+          <li>Liens vers la plate-forme officielle</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="apropos" class="card" style="margin-top: 2rem;">
+      <h2>À propos du site</h2>
+      <p>Ce site présente le programme GLOBE à Madagascar et aide les écoles à se lancer dans des projets scientifiques. Il vise à informer les enseignants, motivent les jeunes et renforcer les actions locales pour l’environnement.</p>
+      <ul>
+        <li>Promouvoir l’éducation scientifique</li>
+        <li>Valoriser les initiatives locales</li>
+        <li>Partager des ressources pratiques</li>
+      </ul>
+    </section>
+
+    <section id="archives" class="card" style="margin-top: 2rem;">
+      <h2>Archives des formations et activités</h2>
+      <p>Consultez l’historique structuré de nos formations et actions par année :</p>
+      <ul>
+        <li><strong>2024</strong> : Ateliers climat, journal de terrain et premières campagnes de collecte de données.</li>
+        <li><strong>2025</strong> : Sessions de formation pour les enseignants, jeux éducatifs et projets de suivi de l’eau.</li>
+        <li><strong>2026</strong> : Déploiement de nouveaux outils numériques, archives vidéo et activités communautaires.</li>
+      </ul>
+      <p>Chaque année est organisée pour retrouver facilement les contenus, les rapports et les résultats des projets.</p>
+    </section>
+
+    <section id="galerie" class="card" style="margin-top: 2rem;">
+      <h2>Galerie</h2>
+      <p>Quelques images pour inspirer vos projets à Madagascar :</p>
+      <div class="photo-grid">
+        <figure class="photo-card">
+          <img src="https://images.unsplash.com/photo-1516569422768-33ddd4d493a0?auto=format&fit=crop&w=800&q=80" alt="Forêt tropicale à Madagascar">
+          <figcaption>Forêt tropicale</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Ciel et nuages au-dessus de la nature">
+          <figcaption>Ciel et nuages</figcaption>
+        </figure>
+        <figure class="photo-card">
+          <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=800&q=80" alt="Équipe de jeunes en plein projet de terrain">
+          <figcaption>Projet de terrain</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="contact" class="card" style="margin-top: 2rem;">
+      <h2>Contact</h2>
+      <p>Tu peux nous contacter pour rejoindre le programme, proposer une école ou demander des informations complémentaires.</p>
+      <form class="contact-form" action="#" method="post">
+        <label class="form-field">
+          <span>Nom</span>
+          <input type="text" name="name" placeholder="Ton nom">
+        </label>
+        <label class="form-field">
+          <span>Email</span>
+          <input type="email" name="email" placeholder="ton@email.com">
+        </label>
+        <label class="form-field">
+          <span>Message</span>
+          <textarea name="message" rows="5" placeholder="Ton message"></textarea>
+        </label>
+        <button type="submit" class="button">Envoyer</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Site de présentation pour le programme <span class="highlight">GLOBE Madagascar</span>. Projet créé pour aider les écoles et communautés à démarrer leurs activités scientifiques.</p>
+  </footer>
+</body>
+</html>
