@@ -4,416 +4,1612 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GLOBE Madagascar</title>
+  <meta
+    name="description"
+    content="Plateforme de présentation du programme GLOBE Madagascar : formation, science citoyenne, ressources pédagogiques, jeux éducatifs et archives."
+  >
   <style>
     :root {
-      --primary: #0e5f80;
-      --secondary: #70b7d1;
-      --accent: #f4b400;
-      --bg: #f4f9fb;
-      --text: #1d2b3a;
+      --bg: #f4efe4;
+      --surface: rgba(255, 252, 245, 0.84);
+      --surface-strong: #fffaf1;
+      --ink: #1d2b24;
+      --muted: #53655d;
+      --teal: #0f766e;
+      --teal-deep: #0a4f4f;
+      --sun: #e9a92b;
+      --leaf: #4d8b31;
+      --line: rgba(18, 47, 39, 0.12);
+      --shadow: 0 24px 60px rgba(26, 61, 50, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max: none;
     }
-    * { box-sizing: border-box; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      min-width: 1240px;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--ink);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, rgba(233, 169, 43, 0.14), transparent 26%),
+        radial-gradient(circle at top right, rgba(15, 118, 110, 0.18), transparent 30%),
+        linear-gradient(180deg, #f8f3e7 0%, #eef5ec 50%, #f4efe4 100%);
     }
-    header {
-      background-image:
-        linear-gradient(135deg, rgba(14,95,128,0.85), rgba(112,183,209,0.85)),
-        url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=80');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-blend-mode: overlay;
-      color: white;
-      padding: 5rem 1.5rem;
-      text-align: center;
+
+    img {
+      max-width: 100%;
+      display: block;
     }
-    header h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4rem); }
-    header p { margin: 1rem auto; max-width: 720px; font-size: 1.1rem; }
-    .main-nav {
-      display: inline-flex;
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: calc(100vw - 40px);
+      max-width: none;
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(250, 246, 238, 0.82);
+      border-bottom: 1px solid rgba(18, 47, 39, 0.08);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 1.2rem;
+      padding: 0.9rem 1.2rem;
     }
-    .site-logo {
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 0.35rem;
+      box-shadow: 0 10px 22px rgba(10, 79, 79, 0.12);
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--teal-deep);
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      color: var(--teal-deep);
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .main-nav a:hover {
+      background: rgba(15, 118, 110, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 0.9rem 0 0.35rem;
+    }
+
+    .hero-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(9, 62, 74, 0.94), rgba(15, 118, 110, 0.88)),
+        url("https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1800&q=80") center/cover;
+      color: #f8fffb;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-shell::after {
+      content: "";
+      position: absolute;
+      inset: auto -5% -140px auto;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(233, 169, 43, 0.36), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(760px, 1.45fr) minmax(420px, 0.95fr);
+      gap: 1.8rem;
+      padding: 1.7rem 2rem 2rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0.75rem 0 0.8rem;
+      font-size: clamp(3.6rem, 4.8vw, 5rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      max-width: 11ch;
+    }
+
+    .hero p {
+      max-width: 58ch;
+      margin: 0;
+      font-size: 1.02rem;
+      color: rgba(248, 255, 251, 0.86);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.35rem;
+    }
+
+    .button,
+    .button-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1rem;
-      max-width: 280px;
-    }
-    .site-logo img {
-      width: auto;
-      height: 100px;
-      display: block;
-    }
-    .main-nav a {
-      color: white;
+      min-height: 52px;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
       text-decoration: none;
-      padding: 0.65rem 1rem;
-      border: 1px solid rgba(255,255,255,0.55);
-      border-radius: 999px;
-      transition: background 0.2s ease, transform 0.2s ease;
+      font-weight: 800;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
-    .main-nav a:hover {
-      background: rgba(255,255,255,0.15);
-      transform: translateY(-1px);
+
+    .button {
+      background: var(--sun);
+      color: #1b261f;
+      box-shadow: 0 16px 28px rgba(233, 169, 43, 0.28);
     }
-    .hero-cards {
-      display: grid;
-      gap: 1rem;
-      margin: 2rem auto 0;
-      width: min(960px, 100%);
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    }
-    .hero-card {
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+
+    .button-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
-      transition: transform 0.2s ease;
+      color: #fffdf8;
     }
-    .hero-card:hover {
-      transform: translateY(-4px);
+
+    .button:hover,
+    .button-secondary:hover {
+      transform: translateY(-2px);
     }
-    .hero-card img {
-      width: 100%;
-      height: 140px;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-card p {
-      margin: 0;
-      padding: 0.85rem 1rem;
-      font-weight: 700;
-      color: white;
-      background: rgba(0, 0, 0, 0.28);
-    }
-    .section-label {
-      display: inline-flex;
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(244, 180, 0, 0.18);
-      color: #9a6100;
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-    .section-title {
-      margin: 0;
-      font-size: clamp(2rem, 2.5vw, 2.6rem);
-      line-height: 1.05;
-    }
-    .section-intro {
-      max-width: 720px;
-      margin-top: 1rem;
-      color: #3b4f65;
-    }
-    .feature-grid {
+
+    .hero-stats {
       display: grid;
-      gap: 1.5rem;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      margin-top: 1.75rem;
-    }
-    .feature-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.96), white 100%);
-      border: 1px solid rgba(13, 54, 88, 0.08);
-      border-radius: 24px;
-      box-shadow: 0 24px 40px rgba(15, 60, 90, 0.08);
-      padding: 1.75rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 30px 50px rgba(15, 60, 90, 0.12);
-    }
-    .feature-card h3 {
-      margin-top: 0;
-      font-size: 1.2rem;
-    }
-    .feature-card p {
-      color: #4a6177;
-    }
-    .feature-card ul {
-      padding-left: 1.2rem;
-      margin: 0.85rem 0 0;
-    }
-    .photo-grid {
-      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      margin-top: 1.25rem;
+      margin-top: 1.5rem;
     }
-    .photo-card {
-      overflow: hidden;
-      border-radius: 18px;
-      background: #eef7fb;
-      box-shadow: 0 12px 24px rgba(15, 60, 90, 0.08);
+
+    .stat {
+      padding: 1rem 1.05rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .photo-card img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
+
+    .stat strong {
       display: block;
+      font-size: 1.55rem;
+      line-height: 1;
     }
-    .photo-card figcaption {
-      padding: 1rem;
-      font-weight: 700;
-      color: var(--primary);
+
+    .stat span {
+      display: block;
+      margin-top: 0.45rem;
+      color: rgba(248, 255, 251, 0.78);
+      font-size: 0.92rem;
     }
-    .contact-form { display: grid; gap: 1rem; }
-    .form-field {
+
+    .hero-panel {
+      align-self: center;
+      padding: 1.5rem;
+      border-radius: var(--radius-xl);
+      background: rgba(248, 255, 251, 0.95);
+      color: var(--ink);
+      box-shadow: 0 24px 40px rgba(10, 35, 35, 0.24);
+    }
+
+    .hero-panel h2 {
+      margin: 0 0 0.85rem;
+      font-size: 1.35rem;
+      color: var(--teal-deep);
+    }
+
+    .hero-panel p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .mini-list {
       display: grid;
-      gap: 0.5rem;
+      gap: 0.8rem;
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mini-list li {
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      background: #edf7f4;
+      border: 1px solid rgba(15, 118, 110, 0.08);
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+
+    main {
+      padding-bottom: 4rem;
+    }
+
+    .quick-strip {
+      position: relative;
+      z-index: 2;
+      width: calc(100vw - 40px);
+      margin: 0.55rem auto 0.9rem;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-card {
+      padding: 1rem 1.05rem;
+      border-radius: 22px;
+      background: rgba(255, 250, 241, 0.92);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 32px rgba(24, 53, 44, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .quick-card strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--teal-deep);
+      font-size: 1rem;
+    }
+
+    .quick-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      width: calc(100vw - 40px);
+      grid-template-columns: 340px minmax(0, 1fr) 360px;
+      gap: 1rem;
+      align-items: start;
+      margin-top: 0;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 82px;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .sidebar-card {
+      padding: 1.25rem;
+      border-radius: 26px;
+      background: rgba(255, 250, 241, 0.9);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 32px rgba(24, 53, 44, 0.08);
+      backdrop-filter: blur(12px);
+      min-height: 170px;
+    }
+
+    .sidebar-card h3 {
+      margin: 0 0 0.75rem;
+      color: var(--teal-deep);
+      font-size: 1.1rem;
+    }
+
+    .sidebar-card p {
+      margin: 0;
+      color: var(--muted);
       font-size: 0.95rem;
     }
+
+    .side-nav,
+    .side-list {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .side-nav a,
+    .side-link {
+      display: block;
+      padding: 0.85rem 0.95rem;
+      border-radius: 18px;
+      background: #eef6f1;
+      border: 1px solid rgba(15, 118, 110, 0.08);
+      color: var(--teal-deep);
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .side-nav a:hover,
+    .side-link:hover {
+      transform: translateX(2px);
+      background: #e5f3ee;
+    }
+
+    .side-link small {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(233, 169, 43, 0.16);
+      color: #965900;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .main-content {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .section-card {
+      padding: 2rem;
+      border-radius: var(--radius-xl);
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .section-heading {
+      margin-bottom: 1.5rem;
+      max-width: 70ch;
+    }
+
+    .section-tag {
+      display: inline-block;
+      margin-bottom: 0.8rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(77, 139, 49, 0.12);
+      color: var(--leaf);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .section-heading p {
+      margin: 0.8rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid-3,
+    .grid-2,
+    .feature-grid,
+    .gallery-grid,
+    .archive-grid {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-2 {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+    }
+
+    .panel,
+    .feature-card,
+    .archive-card,
+    .gallery-card,
+    .contact-card {
+      border-radius: var(--radius-lg);
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 32px rgba(24, 53, 44, 0.08);
+    }
+
+    .panel,
+    .archive-card,
+    .contact-card {
+      padding: 1.5rem;
+    }
+
+    .panel h3,
+    .feature-card h3,
+    .archive-card h3,
+    .contact-card h3 {
+      margin-top: 0;
+    }
+
+    .panel p,
+    .feature-card p,
+    .archive-card p,
+    .contact-card p,
+    .panel li,
+    .archive-card li {
+      color: var(--muted);
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .feature-card {
+      padding: 1.6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: "";
+      position: absolute;
+      inset: auto -34px -34px auto;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(15, 118, 110, 0.08);
+    }
+
+    .feature-index {
+      display: inline-flex;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      border-radius: 14px;
+      background: #e5f3ee;
+      color: var(--teal-deep);
+      font-weight: 900;
+    }
+
+    .media-card {
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      min-height: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .media-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+    }
+
+    .bullet-list {
+      margin: 1rem 0 0;
+      padding-left: 1.1rem;
+    }
+
+    .bullet-list li + li {
+      margin-top: 0.55rem;
+    }
+
+    .archive-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .archive-card strong {
+      display: inline-block;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(233, 169, 43, 0.16);
+      color: #965900;
+      font-size: 0.9rem;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .gallery-card {
+      overflow: hidden;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .gallery-card figcaption {
+      padding: 1rem 1.1rem 1.2rem;
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+
+    .contact-layout {
+      display: grid;
+      gap: 1.2rem;
+      grid-template-columns: 0.95fr 1.05fr;
+    }
+
+    .contact-list {
+      margin: 1rem 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .contact-list li {
+      padding: 1rem;
+      border-radius: 18px;
+      background: #edf4ef;
+      color: var(--teal-deep);
+      font-weight: 700;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1.1rem 1.2rem;
+      border-radius: 22px;
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 32px rgba(24, 53, 44, 0.08);
+    }
+
+    .timeline-date {
+      font-weight: 900;
+      color: var(--teal-deep);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h3,
+    .stat-panel h3,
+    .resource-table h3,
+    .quote-card h3 {
+      margin: 0 0 0.4rem;
+    }
+
+    .timeline-item p,
+    .stat-panel p,
+    .resource-row span,
+    .quote-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .stat-panel {
+      padding: 1.4rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), #fff9ef 100%);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 32px rgba(24, 53, 44, 0.08);
+    }
+
+    .metric {
+      display: block;
+      margin-bottom: 0.6rem;
+      font-size: 2.2rem;
+      line-height: 1;
+      font-weight: 900;
+      color: var(--teal-deep);
+    }
+
+    .resource-table {
+      padding: 1.4rem;
+      border-radius: var(--radius-lg);
+      background: var(--surface-strong);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 32px rgba(24, 53, 44, 0.08);
+    }
+
+    .resource-rows {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .resource-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 90px;
+      gap: 0.8rem;
+      align-items: center;
+      padding: 0.85rem 0.9rem;
+      border-radius: 16px;
+      background: #eef6f1;
+      border: 1px solid rgba(15, 118, 110, 0.08);
+    }
+
+    .resource-row strong {
+      color: var(--teal-deep);
+      font-size: 0.96rem;
+    }
+
+    .quote-card {
+      padding: 1.4rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(233, 169, 43, 0.12));
+      border: 1px solid rgba(15, 118, 110, 0.12);
+      box-shadow: 0 16px 32px rgba(24, 53, 44, 0.08);
+    }
+
+    .quote-card blockquote {
+      margin: 0 0 0.8rem;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      padding: 0.55rem 0.85rem;
+      border-radius: 999px;
+      background: #edf4ef;
+      border: 1px solid rgba(15, 118, 110, 0.08);
+      color: var(--teal-deep);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .desktop-note {
+      padding: 1rem 1.1rem;
+      border-radius: 20px;
+      background: rgba(233, 169, 43, 0.12);
+      border: 1px solid rgba(233, 169, 43, 0.18);
+      color: #7c5500;
+      font-weight: 700;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-field {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .form-field span {
+      font-weight: 700;
+      color: var(--teal-deep);
+    }
+
     .form-field input,
     .form-field textarea {
       width: 100%;
-      border: 1px solid #cdd7e5;
-      border-radius: 14px;
-      padding: 0.9rem 1rem;
+      border: 1px solid rgba(18, 47, 39, 0.14);
+      border-radius: 16px;
+      padding: 0.95rem 1rem;
       font: inherit;
-      background: #fbfdff;
+      color: var(--ink);
+      background: #fffdf7;
     }
-    .form-field textarea { resize: vertical; }
-    .button[type="submit"] { border: none; cursor: pointer; }
-    .button[type="submit"]:hover { opacity: 0.95; }
-    .container { width: min(1120px, 100%); margin: 0 auto; padding: 2rem 1.5rem; }
-    .grid { display: grid; gap: 1.5rem; }
-    .card {
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 18px 40px rgba(15, 60, 90, 0.08);
-      padding: 1.75rem;
+
+    .form-field textarea {
+      resize: vertical;
+      min-height: 160px;
     }
-    .card h2 { margin-top: 0; }
-    .card ul { padding-left: 1.2rem; }
-    .card li { margin-bottom: 0.65rem; }
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.95rem 1.6rem;
-      border-radius: 999px;
-      text-decoration: none;
-      background: var(--accent);
-      color: #1d2b3a;
-      font-weight: 700;
-      margin-top: 1rem;
+
+    .form-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
-    .highlight { color: var(--primary); font-weight: 700; }
-    .features { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    footer {
-      padding: 1.5rem 1.5rem 2rem;
+
+    .footer {
+      padding: 0 0 3rem;
+    }
+
+    .footer-card {
+      padding: 1.2rem 1.4rem;
+      border-radius: 24px;
+      background: rgba(15, 118, 110, 0.08);
+      border: 1px solid rgba(15, 118, 110, 0.12);
       text-align: center;
-      color: #4a6177;
-      font-size: 0.95rem;
+      color: var(--muted);
     }
-    @media (max-width: 720px) {
-      header { padding: 3rem 1rem; }
+
+    .footer-card strong {
+      color: var(--teal-deep);
+    }
+
+    @media (max-width: 1180px) {
+      .quick-grid,
+      .page-shell,
+      .hero-grid,
+      .grid-2,
+      .grid-4,
+      .contact-layout,
+      .feature-grid,
+      .archive-grid,
+      .gallery-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .hero-panel {
+        max-width: 560px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .main-nav {
+        justify-content: flex-start;
+      }
+
+      .hero-grid {
+        padding: 1.5rem;
+      }
+
+      .hero h1 {
+        max-width: none;
+        font-size: clamp(2.4rem, 12vw, 4rem);
+      }
+
+      .hero-stats,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .section-card {
+        padding: 1.3rem;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="site-logo">
+  <header class="site-header">
+    <div class="container topbar">
+      <a class="brand" href="#accueil">
         <img src="Globe_logo.svg" alt="Logo GLOBE Madagascar">
-      </div>
-      <p><strong>Programme GLOBE Madagascar</strong></p>
-      <nav class="main-nav">
-        <a href="#apropos">À propos</a>
+        <div>
+          <span>Programme educatif</span>
+          <strong>GLOBE Madagascar</strong>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="#apropos">A propos</a>
         <a href="#formation">Formation</a>
-        <a href="#fonctionnalites">Fonctionnalités</a>
-        <a href="#galerie">Galerie</a>
+        <a href="#fonctionnalites">Fonctionnalites</a>
         <a href="#archives">Archives</a>
+        <a href="#galerie">Galerie</a>
         <a href="#contact">Contact</a>
       </nav>
-      <h1>Science citoyenne et plateforme d’apprentissage</h1>
-      <p>Une plateforme dédiée aux jeunes élèves, avec des outils de formation, des jeux éducatifs et des archives organisées par année pour un apprentissage interactif et structuré.</p>
-      <a class="button" href="https://www.globe.gov/web/madagascar" target="_blank" rel="noopener noreferrer">Visiter GLOBE Madagascar</a>
-      <div class="hero-cards">
-        <article class="hero-card">
-          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=80" alt="Élèves en observation de terrain">
-          <p>Observation de terrain</p>
-        </article>
-        <article class="hero-card">
-          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80" alt="Jeunes utilisant un outil éducatif numérique">
-          <p>Outils éducatifs</p>
-        </article>
-        <article class="hero-card">
-          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=800&q=80" alt="Groupe scolaire en formation">
-          <p>Formation interactive</p>
-        </article>
-      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="grid features">
-      <article class="card">
-        <h2>Qu’est-ce que GLOBE ?</h2>
-        <p>GLOBE signifie "Global Learning and Observations to Benefit the Environment". C’est un programme international où les élèves et enseignants collectent des données scientifiques sur le climat, l’eau, l’air et la végétation.</p>
-      </article>
-      <article class="card">
-        <h2>Pourquoi Madagascar ?</h2>
-        <p>Madagascar a une biodiversité exceptionnelle et des écosystèmes uniques. Le programme permet de documenter le changement climatique et de renforcer la sensibilisation écologique locale.</p>
-      </article>
-      <article class="card">
-        <h2>Nos objectifs</h2>
-        <ul>
-          <li>Informer les jeunes et les communautés</li>
-          <li>Encourager la participation citoyenne</li>
-          <li>Partager des données locales fiables</li>
-        </ul>
-      </article>
-    </section>
-
-    <section id="formation" class="card" style="margin-top: 2rem;">
-      <h2>Plateforme d’apprentissage</h2>
-      <div style="display: grid; gap: 1.5rem; grid-template-columns: minmax(240px, 1fr) 1.4fr; align-items: center;">
-        <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=800&q=80" alt="Jeunes apprenant avec une tablette" style="width:100%; border-radius: 18px; min-height: 220px; object-fit: cover;">
+  <section class="hero" id="accueil">
+    <div class="container hero-shell">
+      <div class="hero-grid">
         <div>
-          <p>Nous proposons des outils didactiques et des jeux éducatifs pour faciliter un apprentissage plus rapide et ludique.</p>
-          <ul>
-            <li>Modules interactifs sur le climat, l’eau et la biodiversité</li>
-            <li>Jeux de quiz et défis de terrain</li>
-            <li>Tutoriels vidéo et fiches pédagogiques</li>
+          <div class="eyebrow">Science citoyenne • Madagascar</div>
+          <h1>Apprendre le climat en observant le terrain</h1>
+          <p>
+            GLOBE Madagascar rassemble eleves, enseignants et communautes autour
+            d'une meme ambition : comprendre l'environnement local, produire des
+            donnees utiles et transformer l'apprentissage scientifique en action
+            concrete.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="https://www.globe.gov/web/madagascar" target="_blank" rel="noopener noreferrer">Acceder au site officiel</a>
+            <a class="button-secondary" href="#formation">Decouvrir la plateforme</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>3 axes</strong>
+              <span>Climat, eau et biodiversite au coeur des contenus.</span>
+            </div>
+            <div class="stat">
+              <strong>100%</strong>
+              <span>Approche participative pensee pour les ecoles et clubs.</span>
+            </div>
+            <div class="stat">
+              <strong>2024-2026</strong>
+              <span>Archives annuelles pour suivre les formations et projets.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h2>Ce que propose le programme</h2>
+          <p>
+            Une porte d'entree claire pour rejoindre le reseau GLOBE, lancer des
+            activites pedagogiques et valoriser les initiatives locales.
+          </p>
+          <ul class="mini-list">
+            <li>Modules interactifs pour les eleves</li>
+            <li>Ressources pretes a utiliser en classe</li>
+            <li>Suivi des activites et archives annuelles</li>
           </ul>
-          <p>Les élèves peuvent progresser à leur rythme tout en découvrant la science en s’amusant.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+
+  <main class="container page-shell">
+    <aside class="sidebar" aria-label="Menu jeux educatifs">
+      <div class="sidebar-card">
+        <h3>Jeux educatifs</h3>
+        <p>
+          Un menu dedie pour retrouver rapidement les activites ludiques et les
+          futurs mini-jeux du projet.
+        </p>
+        <ul class="side-nav">
+          <li><a href="#jeux-quiz">Quiz climat</a></li>
+          <li><a href="#jeux-defis">Defis de terrain</a></li>
+          <li><a href="#jeux-cartes">Cartes biodiversite</a></li>
+          <li><a href="#jeux-observation">Journal d'observation</a></li>
+        </ul>
+        <span class="badge">Menu gauche</span>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Activites du jour</h3>
+        <div class="side-list">
+          <a class="side-link" href="#planning">
+            Mission meteo
+            <small>Releve de temperature et etat du ciel</small>
+          </a>
+          <a class="side-link" href="#planning">
+            Atelier eau
+            <small>Comparer deux points d'observation</small>
+          </a>
+          <a class="side-link" href="#projets">
+            Projet classe
+            <small>Construire un mini-rapport collectif</small>
+          </a>
         </div>
       </div>
-    </section>
 
-    <section id="fonctionnalites" class="card" style="margin-top: 2rem;">
-      <span class="section-label">Fonctionnalités</span>
-      <h2 class="section-title">Ce que la plateforme offre</h2>
-      <p class="section-intro">Une vitrine interactive pour les écoles, avec des outils accessibles, une navigation claire et un apprentissage gamifié.</p>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <h3>Parcours interactifs</h3>
-          <p>Des modules structurés pour apprendre étape par étape, avec des exercices et une progression facile à suivre.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Jeux éducatifs</h3>
-          <p>Quiz, défis et mini-jeux pour rendre l’étude de l’environnement plus motivante.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Archives annuelles</h3>
-          <p>Un historique clair des formations et actions, organisé par année pour retrouver rapidement les contenus.</p>
-        </article>
-        <article class="feature-card">
-          <h3>Ressources téléchargeables</h3>
-          <p>Fiches, supports, guides et documents prêts à être utilisés en classe.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="card" style="margin-top: 2rem;">
-      <h2>Comment participer</h2>
-      <p>Pour rejoindre GLOBE Madagascar :</p>
-      <ul>
-        <li>Se renseigner sur les protocoles GLOBE</li>
-        <li>Former une équipe d'observation</li>
-        <li>Collecter des données en utilisant des protocoles scientifiques</li>
-        <li>Soumettre les résultats sur la plate-forme GLOBE</li>
-      </ul>
-      <p>Les écoles, associations et jeunes peuvent ainsi contribuer à des projets réels et créer des rapports sur l’environnement.</p>
-    </section>
-
-    <section class="grid features" style="margin-top: 2rem;">
-      <article class="card">
-        <h2>Projets possibles</h2>
-        <ul>
-          <li>Suivi de la qualité de l'eau</li>
-          <li>Observation des nuages et du climat</li>
-          <li>Inventaire des plantes locales</li>
+      <div class="sidebar-card">
+        <h3>Navigation rapide</h3>
+        <ul class="side-nav">
+          <li><a href="#fonctionnalites">Fonctionnalites</a></li>
+          <li><a href="#planning">Planning</a></li>
+          <li><a href="#ressources-centre">Ressources</a></li>
+          <li><a href="#archives">Archives</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-      </article>
-      <article class="card">
-        <h2>Public visé</h2>
-        <p>Ce site s’adresse aux écoles primaires, collèges, lycées, clubs de sciences et groupes communautaires de Madagascar.</p>
-      </article>
-      <article class="card">
-        <h2>Ressources</h2>
-        <ul>
-          <li>Guides pédagogiques GLOBE</li>
-          <li>Protocoles d’observation</li>
-          <li>Liens vers la plate-forme officielle</li>
-        </ul>
-      </article>
-    </section>
-
-    <section id="apropos" class="card" style="margin-top: 2rem;">
-      <h2>À propos du site</h2>
-      <p>Ce site présente le programme GLOBE à Madagascar et aide les écoles à se lancer dans des projets scientifiques. Il vise à informer les enseignants, motivent les jeunes et renforcer les actions locales pour l’environnement.</p>
-      <ul>
-        <li>Promouvoir l’éducation scientifique</li>
-        <li>Valoriser les initiatives locales</li>
-        <li>Partager des ressources pratiques</li>
-      </ul>
-    </section>
-
-    <section id="archives" class="card" style="margin-top: 2rem;">
-      <h2>Archives des formations et activités</h2>
-      <p>Consultez l’historique structuré de nos formations et actions par année :</p>
-      <ul>
-        <li><strong>2024</strong> : Ateliers climat, journal de terrain et premières campagnes de collecte de données.</li>
-        <li><strong>2025</strong> : Sessions de formation pour les enseignants, jeux éducatifs et projets de suivi de l’eau.</li>
-        <li><strong>2026</strong> : Déploiement de nouveaux outils numériques, archives vidéo et activités communautaires.</li>
-      </ul>
-      <p>Chaque année est organisée pour retrouver facilement les contenus, les rapports et les résultats des projets.</p>
-    </section>
-
-    <section id="galerie" class="card" style="margin-top: 2rem;">
-      <h2>Galerie</h2>
-      <p>Quelques images pour inspirer vos projets à Madagascar :</p>
-      <div class="photo-grid">
-        <figure class="photo-card">
-          <img src="https://images.unsplash.com/photo-1516569422768-33ddd4d493a0?auto=format&fit=crop&w=800&q=80" alt="Forêt tropicale à Madagascar">
-          <figcaption>Forêt tropicale</figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Ciel et nuages au-dessus de la nature">
-          <figcaption>Ciel et nuages</figcaption>
-        </figure>
-        <figure class="photo-card">
-          <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=800&q=80" alt="Équipe de jeunes en plein projet de terrain">
-          <figcaption>Projet de terrain</figcaption>
-        </figure>
       </div>
-    </section>
 
-    <section id="contact" class="card" style="margin-top: 2rem;">
-      <h2>Contact</h2>
-      <p>Tu peux nous contacter pour rejoindre le programme, proposer une école ou demander des informations complémentaires.</p>
-      <form class="contact-form" action="#" method="post">
-        <label class="form-field">
-          <span>Nom</span>
-          <input type="text" name="name" placeholder="Ton nom">
-        </label>
-        <label class="form-field">
-          <span>Email</span>
-          <input type="email" name="email" placeholder="ton@email.com">
-        </label>
-        <label class="form-field">
-          <span>Message</span>
-          <textarea name="message" rows="5" placeholder="Ton message"></textarea>
-        </label>
-        <button type="submit" class="button">Envoyer</button>
-      </form>
-    </section>
+      <div class="sidebar-card">
+        <h3>Formats de jeux</h3>
+        <div class="chip-group">
+          <span class="chip">Quiz</span>
+          <span class="chip">Mission terrain</span>
+          <span class="chip">Carte</span>
+          <span class="chip">Equipe</span>
+          <span class="chip">Badge</span>
+          <span class="chip">Journal</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-content">
+      <section class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Vue d'ensemble</span>
+          <h2>Tableau de bord du programme</h2>
+          <p>
+            Cette premiere zone affiche tout de suite les espaces les plus utiles
+            pour un usage sur ordinateur : activites, ressources et progression.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <h3>Bloc jeux</h3>
+            <p>Acces direct aux quiz, missions de terrain, cartes biodiversite et journaux d'observation.</p>
+          </article>
+          <article class="panel">
+            <h3>Bloc ressources</h3>
+            <p>Guides, fiches, protocoles et supports de classe visibles sans descendre trop bas dans la page.</p>
+          </article>
+          <article class="panel">
+            <h3>Bloc formation</h3>
+            <p>Parcours debutants, accompagnement pedagogique et suivi des projets d'etablissement.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="apropos" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">A propos</span>
+          <h2>Un programme international adapte au contexte malgache</h2>
+          <p>
+            GLOBE signifie <em>Global Learning and Observations to Benefit the Environment</em>.
+            Le programme permet aux jeunes et aux enseignants de collecter des donnees
+            scientifiques sur l'air, l'eau, la meteo et la vegetation, puis de les
+            relier a des enjeux concrets sur leur territoire.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <h3>Pourquoi Madagascar ?</h3>
+            <p>
+              L'ile possede une biodiversite exceptionnelle et des ecosystemes
+              sensibles aux changements climatiques. GLOBE aide a mieux observer ces
+              transformations et a renforcer la culture scientifique locale.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>Objectifs du site</h3>
+            <ul class="bullet-list">
+              <li>Informer les ecoles et les communautes.</li>
+              <li>Encourager la participation citoyenne.</li>
+              <li>Partager des donnees et ressources fiables.</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Public concerne</h3>
+            <p>
+              Le site s'adresse aux ecoles primaires, colleges, lycees, clubs de
+              sciences, associations et groupes communautaires engages dans
+              l'education environnementale.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="formation" class="section-card">
+        <div class="grid-2">
+          <div>
+            <div class="section-heading">
+              <span class="section-tag">Formation</span>
+              <h2>Une plateforme d'apprentissage plus simple, plus vivante, plus utile</h2>
+              <p>
+                Cette vitrine presente une experience plus claire pour guider les
+                eleves et enseignants vers des activites concretes, ludiques et
+                progressives.
+              </p>
+            </div>
+            <ul class="bullet-list">
+              <li>Modules interactifs sur le climat, l'eau et la biodiversite.</li>
+              <li>Quiz, defis et jeux educatifs pour ancrer les apprentissages.</li>
+              <li>Tutoriels, fiches pedagogiques et supports pour les enseignants.</li>
+              <li>Parcours adaptes a un usage en classe ou sur le terrain.</li>
+            </ul>
+          </div>
+          <div class="media-card">
+            <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1200&q=80" alt="Eleves en activite d'apprentissage numerique">
+          </div>
+        </div>
+      </section>
+
+      <section id="planning" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Planning</span>
+          <h2>Un tableau de bord plus rempli pour un usage sur ordinateur</h2>
+          <p>
+            Comme le site est pense d'abord pour les grands ecrans, cette zone
+            peut accueillir un agenda d'activites, des consignes visibles et des
+            reperes rapides pour la semaine.
+          </p>
+        </div>
+
+        <div class="desktop-note">
+          Version actuelle pensee prioritairement pour ordinateur : colonnes fixes,
+          densite de contenu plus importante et navigation laterale visible en permanence.
+        </div>
+
+        <div class="timeline" style="margin-top: 1.2rem;">
+          <article class="timeline-item">
+            <div class="timeline-date">Lundi</div>
+            <div>
+              <h3>Observation du ciel</h3>
+              <p>Relever la couverture nuageuse, prendre une photo du ciel et comparer les observations entre classes.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">Mercredi</div>
+            <div>
+              <h3>Atelier eau et sol</h3>
+              <p>Mesurer, noter puis discuter en groupe de la qualite visuelle de l'eau et des differences entre les sols.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">Vendredi</div>
+            <div>
+              <h3>Synthese et restitution</h3>
+              <p>Assembler les notes, produire un compte rendu simple et preparer une presentation pour la classe ou l'ecole.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="fonctionnalites" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Fonctionnalites</span>
+          <h2>Une interface pensee pour montrer l'action, pas seulement le texte</h2>
+          <p>
+            L'objectif est de rendre la plateforme plus engageante pour des jeunes
+            publics tout en restant credible pour les enseignants et partenaires.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-index">01</div>
+            <h3>Parcours interactifs</h3>
+            <p>
+              Une progression claire pour decouvrir les protocoles GLOBE etape par
+              etape, sans perdre les eleves dans une navigation trop dense.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-index">02</div>
+            <h3>Jeux educatifs</h3>
+            <p>
+              Des formats courts et actifs pour consolider les notions sur
+              l'environnement, l'observation et la collecte de donnees.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-index">03</div>
+            <h3>Ressources telechargeables</h3>
+            <p>
+              Guides, fiches pratiques, protocoles et supports pedagogiques prets a
+              etre utilises dans les classes.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-index">04</div>
+            <h3>Archives organisees</h3>
+            <p>
+              Un classement annuel pour retrouver facilement les ateliers, projets,
+              comptes rendus et moments forts du programme.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Indicateurs</span>
+          <h2>Des reperes visuels pour occuper davantage l'espace de travail</h2>
+          <p>
+            Cette ligne de blocs donne une lecture rapide du programme et remplit
+            mieux la page sur un affichage bureau large.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="stat-panel">
+            <span class="metric">12</span>
+            <h3>Modules prevus</h3>
+            <p>Climat, eau, biodiversite, observation de terrain et restitution des donnees.</p>
+          </article>
+          <article class="stat-panel">
+            <span class="metric">08</span>
+            <h3>Jeux a integrer</h3>
+            <p>Quiz, defis, cartes, badges et parcours interactifs pour dynamiser la plateforme.</p>
+          </article>
+          <article class="stat-panel">
+            <span class="metric">24</span>
+            <h3>Ressources cibles</h3>
+            <p>Fiches, protocoles, guides enseignant, grilles d'observation et supports de classe.</p>
+          </article>
+          <article class="stat-panel">
+            <span class="metric">03</span>
+            <h3>Niveaux de public</h3>
+            <p>Primaire, college et lycee avec une progression adaptee a chaque tranche.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="jeux-quiz" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Jeux educatifs</span>
+          <h2>Un espace central relie au menu de gauche</h2>
+          <p>
+            Cette nouvelle zone permet d'accueillir les jeux educatifs. Le menu
+            lateral a gauche sert maintenant d'acces direct a chaque activite.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <h3>Quiz climat</h3>
+            <p>
+              Questions courtes pour reviser la meteo, les nuages, les saisons et
+              les effets du changement climatique.
+            </p>
+          </article>
+          <article id="jeux-defis" class="panel">
+            <h3>Defis de terrain</h3>
+            <p>
+              Activites pratiques a faire dehors : relever une temperature,
+              comparer un sol, observer un point d'eau ou decrire un paysage.
+            </p>
+          </article>
+          <article id="jeux-cartes" class="panel">
+            <h3>Cartes biodiversite</h3>
+            <p>
+              Exercices visuels pour reconnaitre plantes, habitats et elements
+              observables autour de l'ecole ou dans la communaute.
+            </p>
+          </article>
+        </div>
+
+        <div class="grid-3" style="margin-top: 1.2rem;">
+          <article id="jeux-observation" class="panel">
+            <h3>Journal d'observation</h3>
+            <p>
+              Une activite pour noter les observations, structurer les donnees et
+              apprendre a formuler une hypothese simple.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>Badges et progression</h3>
+            <p>
+              Emplacement prevu pour afficher des niveaux, des recompenses et la
+              progression des eleves dans les activites.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>Extensions possibles</h3>
+            <p>
+              Cette section pourra ensuite pointer vers de vraies pages de jeux,
+              des PDF ou des activites interactives.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="ressources-centre" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Ressources</span>
+          <h2>Un espace central pour les documents et parcours de formation</h2>
+          <p>
+            En plus de la colonne droite, cette section peut afficher un catalogue
+            plus complet de ressources visibles directement au centre de la page.
+          </p>
+        </div>
+
+        <div class="resource-table">
+          <h3>Bibliotheque de contenus</h3>
+          <div class="resource-rows">
+            <div class="resource-row">
+              <strong>Guide d'observation meteo</strong>
+              <span>Enseignants / eleves</span>
+              <span>PDF</span>
+            </div>
+            <div class="resource-row">
+              <strong>Fiche de terrain biodiversite</strong>
+              <span>Sortie scolaire</span>
+              <span>DOC</span>
+            </div>
+            <div class="resource-row">
+              <strong>Parcours debutant GLOBE</strong>
+              <span>Formation initiale</span>
+              <span>VIDEO</span>
+            </div>
+            <div class="resource-row">
+              <strong>Grille de suivi des projets</strong>
+              <span>Coordination ecole</span>
+              <span>XLS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Participation</span>
+          <h2>Comment rejoindre GLOBE Madagascar</h2>
+          <p>
+            Le programme peut etre lance progressivement, avec des activites simples
+            puis des observations plus structurees selon les moyens de chaque ecole.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <h3>1. Se former</h3>
+            <p>
+              Decouvrir les protocoles d'observation, comprendre les objectifs
+              scientifiques et choisir un premier theme de travail.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>2. Organiser une equipe</h3>
+            <p>
+              Constituer un groupe d'eleves et d'enseignants pour repartir les roles
+              et planifier les activites de terrain.
+            </p>
+          </article>
+          <article class="panel">
+            <h3>3. Observer et partager</h3>
+            <p>
+              Collecter les donnees, produire des comptes rendus et valoriser les
+              resultats sur les supports du programme.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projets" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Projets</span>
+          <h2>Des exemples de projets pour remplir et rythmer la plateforme</h2>
+          <p>
+            Cette partie peut servir a mettre en avant des projets types a lancer
+            dans les etablissements partenaires.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="panel">
+            <h3>Suivi de la pluie locale</h3>
+            <p>Creer un tableau mensuel, comparer les releves et discuter de l'evolution des observations sur plusieurs semaines.</p>
+          </article>
+          <article class="panel">
+            <h3>Carte verte de l'ecole</h3>
+            <p>Identifier les zones ombragees, les plantes presentes et les espaces a proteger ou a valoriser.</p>
+          </article>
+          <article class="panel">
+            <h3>Portrait environnemental du quartier</h3>
+            <p>Assembler photos, observations et temoignages pour produire une restitution collective utile a la communaute.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="archives" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Archives</span>
+          <h2>Suivre les activites annee par annee</h2>
+          <p>
+            Cette partie sert de memoire du projet et donne de la visibilite aux
+            ecoles, formations et productions realisees dans le cadre du programme.
+          </p>
+        </div>
+
+        <div class="archive-grid">
+          <article class="archive-card">
+            <strong>2024</strong>
+            <h3>Premiers ateliers structures</h3>
+            <p>
+              Ateliers climat, carnets d'observation et lancement des premieres
+              campagnes de collecte de donnees locales.
+            </p>
+          </article>
+          <article class="archive-card">
+            <strong>2025</strong>
+            <h3>Montee en puissance pedagogique</h3>
+            <p>
+              Formations pour enseignants, mise en place de jeux educatifs et
+              projets de suivi de l'eau dans plusieurs contextes scolaires.
+            </p>
+          </article>
+          <article class="archive-card">
+            <strong>2026</strong>
+            <h3>Outils numeriques et valorisation</h3>
+            <p>
+              Deploiement de nouveaux supports, archives video, ressources mieux
+              classees et activites communautaires renforcees.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="galerie" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Galerie</span>
+          <h2>Des visuels qui donnent envie d'agir</h2>
+          <p>
+            Une galerie simple pour illustrer les paysages, les observations et les
+            activites de terrain liees au programme.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1516569422768-33ddd4d493a0?auto=format&fit=crop&w=900&q=80" alt="Foret tropicale dense">
+            <figcaption>Foret tropicale et biodiversite</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Ciel nuageux au-dessus d'un paysage naturel">
+            <figcaption>Observation du ciel et du climat</figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=900&q=80" alt="Jeunes en activite de terrain">
+            <figcaption>Travail d'equipe sur le terrain</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Temoignages</span>
+          <h2>Des citations et retours d'usage pour occuper le bas de page</h2>
+          <p>
+            Les temoignages donnent du relief au site et renforcent son aspect
+            institutionnel sans avoir besoin de fonctionnalites complexes.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="quote-card">
+            <h3>Enseignante</h3>
+            <blockquote>"Les activites de terrain aident les eleves a comprendre la science de facon concrete."</blockquote>
+            <p>Ecole partenaire, region Analamanga</p>
+          </article>
+          <article class="quote-card">
+            <h3>Club scientifique</h3>
+            <blockquote>"Le format par missions rend les observations plus motivantes et plus faciles a organiser."</blockquote>
+            <p>Jeunes observateurs, Madagascar</p>
+          </article>
+          <article class="quote-card">
+            <h3>Coordination locale</h3>
+            <blockquote>"Une plateforme bien structuree facilite l'acces aux ressources, aux archives et aux activites."</blockquote>
+            <p>Equipe d'accompagnement</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section-card">
+        <div class="section-heading">
+          <span class="section-tag">Contact</span>
+          <h2>Prendre contact pour lancer une activite ou rejoindre le programme</h2>
+          <p>
+            Cette zone peut servir de premier point d'entree pour les ecoles,
+            associations et partenaires qui souhaitent etre accompagnes.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <article class="contact-card">
+            <h3>Informations utiles</h3>
+            <p>
+              Le formulaire ci-contre peut etre relie plus tard a une adresse email
+              ou a un service d'envoi. Pour l'instant, il sert de maquette
+              fonctionnelle de la page.
+            </p>
+            <ul class="contact-list">
+              <li>Accompagnement des ecoles et enseignants</li>
+              <li>Appui pour les projets d'observation de terrain</li>
+              <li>Demandes d'informations sur les ressources GLOBE</li>
+            </ul>
+          </article>
+
+          <article class="contact-card">
+            <form class="contact-form" action="#" method="post">
+              <div class="form-row">
+                <label class="form-field">
+                  <span>Nom</span>
+                  <input type="text" name="name" placeholder="Votre nom">
+                </label>
+                <label class="form-field">
+                  <span>Email</span>
+                  <input type="email" name="email" placeholder="vous@exemple.com">
+                </label>
+              </div>
+              <label class="form-field">
+                <span>Etablissement ou organisation</span>
+                <input type="text" name="school" placeholder="Nom de l'ecole ou du groupe">
+              </label>
+              <label class="form-field">
+                <span>Message</span>
+                <textarea name="message" placeholder="Decrivez votre besoin, votre projet ou votre demande d'information."></textarea>
+              </label>
+              <button type="submit" class="button">Envoyer la demande</button>
+              <p class="form-note">
+                Pour rendre ce formulaire reellement operationnel, il faudra ensuite
+                le connecter a un service d'envoi ou a un backend.
+              </p>
+            </form>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sidebar" aria-label="Ressources et formation">
+      <div class="sidebar-card">
+        <h3>Ressources</h3>
+        <p>
+          Une colonne de droite pour centraliser les supports pedagogiques, les
+          documents a telecharger et les liens utiles.
+        </p>
+        <div class="side-list">
+          <a class="side-link" href="#formation">
+            Modules de formation
+            <small>Parcours pour eleves et enseignants</small>
+          </a>
+          <a class="side-link" href="#fonctionnalites">
+            Guides et protocoles
+            <small>Supports pedagogiques a organiser</small>
+          </a>
+          <a class="side-link" href="#archives">
+            Archives annuelles
+            <small>Historique des projets et ateliers</small>
+          </a>
+          <a class="side-link" href="#ressources-centre">
+            Bibliotheque centrale
+            <small>Catalogue de fichiers et parcours</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Formation</h3>
+        <div class="side-list">
+          <a class="side-link" href="#formation">
+            Debuter avec GLOBE
+            <small>Bases scientifiques et premiers parcours</small>
+          </a>
+          <a class="side-link" href="#contact">
+            Demander un accompagnement
+            <small>Pour une ecole, une association ou un club</small>
+          </a>
+        </div>
+        <span class="badge">Colonne droite</span>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Parcours proposes</h3>
+        <div class="side-list">
+          <a class="side-link" href="#formation">
+            Parcours debutant
+            <small>Observation, notes et premiers protocoles</small>
+          </a>
+          <a class="side-link" href="#planning">
+            Parcours semaine type
+            <small>Sequence d'activites de lundi a vendredi</small>
+          </a>
+          <a class="side-link" href="#projets">
+            Parcours projet d'etablissement
+            <small>Construction d'un projet sur plusieurs semaines</small>
+          </a>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Mots-cles</h3>
+        <div class="chip-group">
+          <span class="chip">Meteo</span>
+          <span class="chip">Nuages</span>
+          <span class="chip">Eau</span>
+          <span class="chip">Sol</span>
+          <span class="chip">Terrain</span>
+          <span class="chip">Classe</span>
+        </div>
+      </div>
+    </aside>
   </main>
 
-  <footer>
-    <p>Site de présentation pour le programme <span class="highlight">GLOBE Madagascar</span>. Projet créé pour aider les écoles et communautés à démarrer leurs activités scientifiques.</p>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-card">
+        <p>
+          Site de presentation du programme <strong>GLOBE Madagascar</strong>,
+          repense pour mieux valoriser la formation, les ressources et les actions
+          scientifiques menees avec les ecoles et les communautes.
+        </p>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
